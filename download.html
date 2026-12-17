@@ -2383,21 +2383,21 @@ ar:{title:"ركائز للصرافة",sub:"أسعار الصرف لحظياً، 
  i1:"افتح هذه الصفحة في Safari واضغط زر المشاركة",i2:"اختر «إضافة إلى الشاشة الرئيسية»",i3:"اضغط «إضافة» — ستظهر أيقونة ركائز وتفتح كتطبيق",
  iosInApp:"أنت داخل متصفح تطبيق آخر (واتساب/فيسبوك…). اضغط ⋯ واختر «فتح في Safari» أولاً.",
  openWeb:"فتح التطبيق الآن",iNote:"تعمل نسخة الآيفون بكل المميزات، والتنبيهات تصل عندما يكون التطبيق مفتوحاً.",
- dScan:"امسح الرمز بكاميرا جوالك لتحميل التطبيق",dlApk:"تحميل ملف الأندرويد",other:"جهاز آخر؟",showAll:"عرض كل الخيارات"},
+ dScan:"امسح الرمز بكاميرا جوالك لتحميل التطبيق",started:"✅ بدأ التحميل — افتح الإشعار أو مجلد التنزيلات واضغط على الملف. لا تحمّله مرة ثانية.",dlApk:"تحميل ملف الأندرويد",other:"جهاز آخر؟",showAll:"عرض كل الخيارات"},
 en:{title:"Rakaiz Exchange",sub:"Live exchange rates, calculator and transfer requests",dlAndroid:"Download for Android",auto:"Download starts automatically in a few seconds…",
  a1:"Open rakaiz.apk from notifications or the Downloads folder",a2:"If you see “unknown source”, tap Settings → Allow from this source",a3:"Tap Install, then open the app",
  aWarn:"If a “file might be harmful” or Play Protect warning appears, tap “Download anyway” / “Install anyway”. This is the official Rakaiz app.",
  i1:"Open this page in Safari and tap the Share button",i2:"Choose “Add to Home Screen”",i3:"Tap “Add” — the Rakaiz icon appears and opens like an app",
  iosInApp:"You're inside another app's browser (WhatsApp/Facebook…). Tap ⋯ and choose “Open in Safari” first.",
  openWeb:"Open the app now",iNote:"The iPhone version has every feature; notifications arrive while the app is open.",
- dScan:"Scan with your phone camera to get the app",dlApk:"Download Android file",other:"Another device?",showAll:"Show all options"},
+ dScan:"Scan with your phone camera to get the app",started:"✅ Download started — open the notification or Downloads folder and tap the file. No need to download again.",dlApk:"Download Android file",other:"Another device?",showAll:"Show all options"},
 fr:{title:"Rakaiz Exchange",sub:"Taux en direct, calculatrice et demandes de transfert",dlAndroid:"Télécharger pour Android",auto:"Le téléchargement démarre automatiquement…",
  a1:"Ouvrez rakaiz.apk depuis les notifications ou Téléchargements",a2:"Si « source inconnue » apparaît : Paramètres → Autoriser cette source",a3:"Touchez Installer, puis ouvrez l'appli",
  aWarn:"Si un avertissement « fichier dangereux » ou Play Protect apparaît, touchez « Télécharger quand même » / « Installer quand même ». C'est l'appli officielle Rakaiz.",
  i1:"Ouvrez cette page dans Safari et touchez Partager",i2:"Choisissez « Sur l'écran d'accueil »",i3:"Touchez « Ajouter » — l'icône Rakaiz s'ouvre comme une appli",
  iosInApp:"Vous êtes dans le navigateur d'une autre appli. Touchez ⋯ puis « Ouvrir dans Safari ».",
  openWeb:"Ouvrir l'appli",iNote:"La version iPhone a toutes les fonctions ; les notifications arrivent quand l'appli est ouverte.",
- dScan:"Scannez avec votre téléphone pour obtenir l'appli",dlApk:"Télécharger le fichier Android",other:"Autre appareil ?",showAll:"Voir toutes les options"}};
+ dScan:"Scannez avec votre téléphone pour obtenir l'appli",started:"✅ Téléchargement lancé — ouvrez la notification ou Téléchargements et touchez le fichier.",dlApk:"Télécharger le fichier Android",other:"Autre appareil ?",showAll:"Voir toutes les options"}};
 const store=(k,v)=>{ try{ v===undefined?void 0:localStorage.setItem(k,v); return localStorage.getItem(k); }catch(e){ return null; } };
 const nav=(navigator.language||"ar").slice(0,2);
 let lang=store("rk_dl_lang")||(["ar","en","fr"].includes(nav)?nav:"ar");
@@ -2414,9 +2414,16 @@ const show=id=>document.getElementById(id).classList.remove("hidden");
 
 if(isAndroid){
   show("android");
-  if(!sessionStorage.getItem("rk_dl_done")){
-    setTimeout(()=>{ try{ sessionStorage.setItem("rk_dl_done","1"); }catch(e){} location.href="rakaiz.apk"; },1500);
-  } else document.getElementById("autoNote").classList.add("hidden");
+  // تحميل تلقائي مرة واحدة فقط، والزر لا يكرر التحميل إذا كان قد بدأ للتو
+  let startedAt=0; const ss=(k,v)=>{ try{ if(v!==undefined) sessionStorage.setItem(k,v); return sessionStorage.getItem(k); }catch(e){ return null; } };
+  const note=document.getElementById("autoNote");
+  if(!ss("rk_dl_done")){
+    setTimeout(()=>{ if(startedAt) return; startedAt=Date.now(); ss("rk_dl_done","1"); location.href="rakaiz.apk"; note.textContent=T[lang].started; },1500);
+  } else note.classList.add("hidden");
+  document.getElementById("apkBtn").addEventListener("click",e=>{
+    if(startedAt && Date.now()-startedAt<20000){ e.preventDefault(); note.classList.remove("hidden"); note.textContent=T[lang].started; return; }
+    startedAt=Date.now(); ss("rk_dl_done","1");
+  });
 } else if(isIOS){
   if(navigator.standalone){ location.replace("./"); }
   show("ios"); if(inApp || !/Safari/i.test(ua) || /CriOS|FxiOS/i.test(ua)) show("iosInApp");
