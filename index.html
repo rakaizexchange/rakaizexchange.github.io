@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>ركائز للصرافة</title>
+<meta name="theme-color" content="#0b1f4d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--r:18px;--gold:#f5c542;--gold-ink:#1a1300;--up:#1fb866;--down:#e5484d}
+[data-theme=dark]{--bg:#06122b;--bar:#0b1f4d;--s1:#0f2250;--s2:#152b63;--line:#223b78;--ink:#eef2fb;--mut:#9fb0d6;--goldt:#f5c542;--chip:#0a1a40;--shadow:0 8px 24px #0006}
+[data-theme=light]{--bg:#f2f4fa;--bar:#0b1f4d;--s1:#ffffff;--s2:#eef2fb;--line:#dde3f0;--ink:#0b1f4d;--mut:#5a6a8a;--goldt:#a87800;--chip:#ffffff;--shadow:0 6px 18px #0b1f4d14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom));overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hidden{display:none!important}
+.mut{color:var(--mut);font-size:13px}
+.flag{width:30px;height:22px;border-radius:5px;object-fit:cover;box-shadow:0 0 0 1px #0002;flex:none;background:var(--s2)}
+.flag.sm{width:22px;height:16px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:10;background:var(--bar);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px #0004}
+header .logo{width:42px;height:42px;border-radius:50%;border:2px solid #d4a537;object-fit:cover}
+header .t{flex:1}header .t b{display:block;color:#f5c542;font-size:17px;line-height:1.2}
+header .t small{color:#b9c7ea;font-size:12px;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--up);display:inline-block}.dot.off{background:#888}
+.hbtn{background:#ffffff14;border:0;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;color:#fff;cursor:pointer}
+main{padding:12px 12px 16px;max-width:680px;margin:0 auto}
+
+.search{display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:10px}
+.search input{flex:1;border:0;background:none;padding:12px 0;font-size:16px;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+.banner{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg,#3a2a00,#5a4300);border:1px solid #d4a537;color:#ffe9a8;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14px;white-space:pre-wrap}
+[data-theme=light] .banner{background:#fff6d6;color:#5a4300}
+
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.chead h3{margin:0;font-size:16.5px;flex:1}
+.chead .cnt{font-size:12px;color:var(--mut)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.row:active{background:var(--s2)}
+.row .lbl b{display:block;font-size:14.5px;font-weight:650;line-height:1.3}
+.row .lbl small{color:var(--mut);font-size:12px}
+.row .val{text-align:end}
+.big{font-size:21px;font-weight:850;color:var(--goldt);line-height:1.1}
+.unit{font-size:11.5px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:750;padding:1px 7px;border-radius:999px;margin-top:3px}
+.pill.up{background:#1fb86622;color:var(--up)}.pill.down{background:#e5484d22;color:var(--down)}.pill.same{background:var(--s2);color:var(--mut)}
+.was{font-size:11px;color:var(--mut);margin-inline-start:4px}
+.star{background:none;border:0;padding:4px;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.star.on{color:var(--gold)}.star.on svg.i{fill:var(--gold)}
+.na{opacity:.5}
+.badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:6px;background:#e5484d22;color:var(--down);margin-inline-start:6px;vertical-align:middle;font-weight:600}
+.flash{animation:flash 1.8s}@keyframes flash{0%{background:#f5c54255}100%{background:transparent}}
+
+.ad{display:block;border:1px dashed #d4a53799;border-radius:16px;background:var(--s1);margin-bottom:12px;overflow:hidden;text-decoration:none;color:inherit;position:relative}
+.ad img{display:block;width:100%;max-height:220px;object-fit:cover}
+.ad p{margin:0;padding:12px 14px;font-size:14.5px}
+.ad .tag{position:absolute;top:8px;inset-inline-start:8px;background:#000a;color:#fff;font-size:10.5px;border-radius:6px;padding:1px 6px}
+
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+input.in,select.in,textarea.in{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;outline:none}
+input.in:focus,select.in:focus{border-color:var(--gold)}
+.amt{display:flex;gap:8px;align-items:stretch}
+.amt input{font-size:24px;font-weight:800;text-align:center}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font-size:13.5px;cursor:pointer;color:var(--mut);min-height:40px}
+.seg button.on{background:var(--gold);color:var(--gold-ink);font-weight:750}
+.sum{margin-top:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.sum div:first-child{border-top:0}
+.sum div.tot{font-weight:850;font-size:18px;color:var(--goldt)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 16px;font-weight:800;cursor:pointer;background:var(--gold);color:var(--gold-ink);width:100%;font-size:15.5px;min-height:48px;text-decoration:none}
+.btn.ghost{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#25d366;color:#04210f}
+.btn:disabled{opacity:.5}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stack>*+*{margin-top:8px}
+
+.req{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}
+.req:first-child{border-top:0}
+.req .c{flex:1}.req b{font-size:14.5px}
+.st{font-size:12px;font-weight:750;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.new{background:#3d7bff22;color:#6f9bff}.st.processing{background:#f5c54222;color:var(--goldt)}.st.ready{background:#1fb86622;color:var(--up)}
+.st.done{background:#1fb866;color:#fff}.st.cancelled{background:#e5484d22;color:var(--down)}
+.msg{padding:14px;border-top:1px solid var(--line)}.msg:first-child{border-top:0}
+.msg b{display:block;margin-bottom:4px}.msg.unread b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:6px}
+.set{display:flex;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}.set .c{flex:1}
+.switch{position:relative;width:48px;height:28px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:var(--line);border-radius:99px;cursor:pointer;transition:.2s}
+.switch span::after{content:"";position:absolute;width:22px;height:22px;top:3px;inset-inline-start:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+span{background:var(--gold)}
+.switch input:checked+span::after{inset-inline-start:23px}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.empty svg{width:40px;height:40px;opacity:.6;display:block;margin:0 auto 8px}
+
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--bar);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:12;box-shadow:0 -2px 12px #0004}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#9fb0d6;cursor:pointer;position:relative;min-height:56px}
+nav button.on{color:#f5c542}
+nav .nb{position:absolute;top:5px;inset-inline-start:calc(50% + 6px);background:var(--down);color:#fff;font-size:10px;border-radius:99px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+
+.sheet-bg{position:fixed;inset:0;background:#000a;z-index:30;display:none}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:31;background:var(--bg);border-radius:24px 24px 0 0;max-height:90vh;overflow:auto;padding:8px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s;max-width:680px;margin:auto}
+.sheet.open{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 12px}
+.shead{display:flex;align-items:center;gap:10px}.shead .c{flex:1}
+.hero{text-align:center;margin:14px 0 6px}
+.hero .p{font-size:42px;font-weight:900;color:var(--goldt);line-height:1.1}
+svg.chart{width:100%;height:180px;display:block}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline:12px;z-index:60;background:#122b66;color:#fff;border:1px solid #d4a537;border-radius:14px;padding:12px 14px;font-size:14px;transform:translateY(-160%);transition:transform .3s;max-width:640px;margin:auto;white-space:pre-line}
+.toast.show{transform:none}
+
+.onb{position:fixed;inset:0;z-index:70;background:radial-gradient(circle at 50% 18%,#1a3fa0,#06122b 70%);overflow:auto;padding:calc(30px + env(safe-area-inset-top)) 18px 24px;display:flex;flex-direction:column;align-items:center;color:#fff}
+.onb img{width:min(58vw,240px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 40px #3d7bff88,0 0 0 3px #d4a537;margin:10px 0 24px}
+.onb .box{width:100%;max-width:440px;background:#0f2250cc;border:1px solid #223b78;border-radius:22px;padding:18px}
+.onb h2{margin:0 0 12px;font-size:16px;text-align:center}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.langs button{border:1px solid #223b78;background:#06122b;border-radius:12px;padding:14px 4px;font-weight:700;cursor:pointer;color:#fff}
+.langs button.on{background:#f5c542;color:#1a1300;border-color:#f5c542}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-arrow-up-down" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4" /> <path d="M17 20V4" /> <path d="m3 8 4-4 4 4" /> <path d="M7 4v16" /></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /> <path d="M14 13.12c0 2.38 0 6.38-1 8.88" /> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /> <path d="M2 12a10 10 0 0 1 18-6" /> <path d="M2 16h.01" /> <path d="M21.8 16c.2-2 .131-5.354 0-6" /> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /> <path d="M8.65 22c.21-.66.45-1.32.57-2" /> <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-badge-percent" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m15 9-6 6" /> <path d="M9 9h.01" /> <path d="M15 15h.01" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol></svg>
+
+<div id="onb" class="onb hidden">
+  <img src="logo.jpg" alt="Rakaiz Exchange">
+  <div class="box">
+    <h2>اختر اللغة · Language · Langue</h2>
+    <div class="langs" id="onbLangs"><button data-l="ar">العربية</button><button data-l="en">English</button><button data-l="fr">Français</button></div>
+    <button class="btn" id="onbStart" data-t="start"></button>
+  </div>
+</div>
+
+<header>
+  <img class="logo" src="icon-192.png" alt="">
+  <div class="t"><b data-t="appName"></b><small><i class="dot" id="liveDot"></i><span id="lastUpd"></span></small></div>
+  <button class="hbtn" id="shareAllBtn" aria-label="share"><svg class="i"><use href="#i-share-2"/></svg></button>
+  <button class="hbtn" id="themeBtn" aria-label="theme"><svg class="i"><use href="#i-moon"/></svg></button>
+</header>
+
+<main>
+  <section id="v-rates">
+    <div id="updBanner" class="banner hidden" style="align-items:center;background:linear-gradient(90deg,#0d3b23,#145c36);border-color:#1fb866;color:#d9ffe9"></div>
+    <div id="banner" class="banner hidden"></div>
+    <div class="search"><svg class="i" style="color:var(--mut)"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off"><button class="star hidden" id="qClear"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="chips" id="chips"></div>
+    <div id="ratesList"></div>
+  </section>
+
+  <section id="v-calc" class="hidden">
+    <div class="panel">
+      <h2><svg class="i"><use href="#i-calculator"/></svg><span data-t="calc"></span></h2>
+      <label class="f" data-t="service"></label>
+      <select class="in" id="cSel"></select>
+      <label class="f" data-t="mode"></label>
+      <div class="seg" id="cMode"><button data-m="send" class="on" data-t="iSend"></button><button data-m="recv" data-t="theyGet"></button></div>
+      <label class="f" id="cAmtLbl"></label>
+      <div class="amt"><input class="in num" id="cAmt" inputmode="decimal" placeholder="0"><div class="seg" id="cCur" style="flex:none;width:44%"></div></div>
+      <div class="sum" id="cSum"></div>
+      <p class="mut" id="cNote"></p>
+      <button class="btn" id="cOrder"><svg class="i"><use href="#i-send"/></svg><span data-t="requestTransfer"></span></button>
+    </div>
+  </section>
+
+  <section id="v-orders" class="hidden">
+    <div class="panel" style="padding:0">
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 14px 4px"><h2 style="margin:0;flex:1;display:flex;gap:8px;align-items:center"><svg class="i"><use href="#i-receipt"/></svg><span data-t="myOrders"></span></h2>
+        <button class="star" id="ordRefresh"><svg class="i"><use href="#i-refresh-cw"/></svg></button></div>
+      <div id="ordList"></div>
+    </div>
+    <button class="btn" id="newOrder"><svg class="i"><use href="#i-plus"/></svg><span data-t="newOrder"></span></button>
+    <p class="mut" style="text-align:center" data-t="ordersNote"></p>
+  </section>
+
+  <section id="v-inbox" class="hidden">
+    <div class="panel" style="padding:0"><div id="msgList"></div></div>
+  </section>
+
+  <section id="v-more" class="hidden">
+    <div class="panel">
+      <h2><svg class="i"><use href="#i-languages"/></svg><span data-t="language"></span></h2>
+      <div class="seg" id="langSeg"><button data-l="ar">العربية</button><button data-l="en">English</button><button data-l="fr">Français</button></div>
+      <label class="f" data-t="theme"></label>
+      <div class="seg" id="themeSeg"><button data-th="auto" data-t="auto"></button><button data-th="light" data-t="light"></button><button data-th="dark" data-t="dark"></button></div>
+    </div>
+    <div class="panel">
+      <h2><svg class="i"><use href="#i-bell-ring"/></svg><span data-t="notifications"></span></h2>
+      <div class="set"><div class="c"><b data-t="notifPerm"></b><div class="mut" id="permTxt"></div></div><button class="btn ghost" style="width:auto;min-height:40px;padding:8px 14px" id="permBtn" data-t="enable"></button></div>
+      <div class="set"><div class="c"><b data-t="notifAll"></b><div class="mut" data-t="notifAllNote"></div></div><label class="switch"><input type="checkbox" id="notifAll"><span></span></label></div>
+      <div class="set"><div class="c"><b data-t="priceAlerts"></b><div class="mut" id="alertsTxt"></div></div></div>
+      <div id="alertsList"></div>
+    </div>
+    <div class="panel">
+      <h2><svg class="i"><use href="#i-phone"/></svg><span data-t="contact"></span></h2>
+      <div id="phones"></div>
+    </div>
+    <div class="panel">
+      <div class="set"><div class="c"><b data-t="privacy"></b></div><a class="btn ghost" style="width:auto;min-height:40px;padding:8px 14px" href="privacy.html" data-t="open"></a></div>
+      <p class="mut" id="verTxt"></p>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-v="rates" class="on"><svg class="i"><use href="#i-trending-up"/></svg><span data-t="rates"></span></button>
+  <button data-v="calc"><svg class="i"><use href="#i-calculator"/></svg><span data-t="calc"></span></button>
+  <button data-v="orders"><svg class="i"><use href="#i-receipt"/></svg><span data-t="orders"></span></button>
+  <button data-v="inbox"><svg class="i"><use href="#i-bell"/></svg><span data-t="inbox"></span><i class="nb hidden" id="inboxBadge"></i></button>
+  <button data-v="more"><svg class="i"><use href="#i-settings"/></svg><span data-t="more"></span></button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ======================= الإعداد ======================= */
+const SERVER_URL = "https://script.google.com/macros/s/AKfycbzuNSq_Hc5jo8G954b3LR5y4EDC1hiQLRjU2FIfNxS0fDmLkwQ4DQR0gc8S6AaA7poSKA/exec";            // ← رابط خادم ركائز (يضعه Claude عند البناء)
+const APP_VERSION = "2.2";
+const POLL_SECONDS = 20, META_SECONDS = 300;
+const DEFAULT_PHONES = ["+218935040520", "+218914760989"];
+const GVIZ_BASE = window.RK_GVIZ_BASE || "https://docs.google.com/spreadsheets/d";
+const NATIVE = window.RakaizApp || null;
+
+/* ======================= النصوص ======================= */
+const I18N = {
+ar:{appName:"ركائز للصرافة",start:"ابدأ",rates:"الأسعار",calc:"الحاسبة",orders:"طلباتي",inbox:"الإشعارات",more:"المزيد",all:"الكل",favs:"المفضلة",
+ search:"ابحث عن دولة أو عملة…",updated:"آخر تحديث",offline:"بدون اتصال — آخر أسعار محفوظة",unavailable:"غير متوفر",was:"كان",empty:"لا توجد نتائج",
+ service:"الخدمة",mode:"طريقة الحساب",iSend:"أنا أرسل",theyGet:"المستلم يستلم",amtSend:"المبلغ الذي ترسله",amtRecv:"المبلغ الذي يستلمه",
+ fee:"العمولة",net:"الصافي بعد العمولة",youPay:"تدفع",theyRecv:"يستلم",rate:"السعر",noFee:"بدون عمولة",requestTransfer:"اطلب حوالة بهذا المبلغ",
+ myOrders:"طلبات الحوالات",newOrder:"طلب حوالة جديد",ordersNote:"بعد إنشاء الطلب يُفتح واتساب لإكمال التفاصيل مع ركائز. تتبّع حالة طلبك من هنا.",
+ noOrders:"لا توجد طلبات بعد",st_new:"بانتظار التواصل",st_processing:"قيد التنفيذ",st_ready:"جاهز للاستلام",st_done:"تم التسليم",st_cancelled:"ملغي",
+ receipt:"إيصال",shareReceipt:"مشاركة الإيصال",orderCode:"رقم الطلب",created:"تاريخ الطلب",status:"الحالة",note:"ملاحظة",
+ waOrder:"السلام عليكم، طلب حوالة رقم",continueWa:"متابعة على واتساب",orderCreated:"تم إنشاء طلبك",
+ noMsgs:"لا توجد إشعارات",language:"اللغة",theme:"المظهر",auto:"تلقائي",light:"نهاري",dark:"ليلي",notifications:"التنبيهات",
+ notifPerm:"إذن التنبيهات",enable:"تفعيل",enabled:"مفعّلة",denied:"غير مفعّلة — فعّلها من إعدادات الجوال",notifAll:"تنبيه لكل الأسعار",
+ notifAllNote:"عند الإيقاف: تنبيه للمفضلة فقط",priceAlerts:"تنبيهات السعر المستهدف",noAlerts:"لا توجد تنبيهات — اضغط على أي سعر لإضافة تنبيه",
+ contact:"تواصل معنا",whatsapp:"واتساب",call:"اتصال",privacy:"سياسة الخصوصية",open:"فتح",version:"الإصدار",
+ chart7:"7 أيام",chart30:"30 يوم",chartAll:"الكل",noHist:"لا يوجد سجل كافٍ بعد",prev:"السعر السابق",current:"السعر الحالي",change:"التغيّر",
+ alertSet:"تنبيه عند الوصول لسعر",above:"أعلى من أو يساوي",below:"أقل من أو يساوي",saveAlert:"حفظ التنبيه",removeAlert:"حذف التنبيه",alertSaved:"تم حفظ التنبيه ✅",
+ alertHit:"وصل السعر المستهدف",share:"مشاركة كصورة",fav:"إضافة للمفضلة",unfav:"إزالة من المفضلة",calcThis:"احسب",order:"اطلب حوالة",
+ changed:"تغيّر السعر",manyChanged:"تم تحديث الأسعار",ratesOf:"أسعار",today:"أسعار اليوم",ad:"إعلان",sending:"جاري الإرسال…",
+ netErr:"تعذّر الاتصال، حاول مرة أخرى",tooMany:"طلبات كثيرة، حاول بعد قليل",unavail:"هذه الخدمة غير متوفرة حالياً",enterAmt:"أدخل المبلغ",
+ shareTitle:"أسعار ركائز للصرافة",transferDetails:"تفاصيل الحوالة",recipient:"بيانات المستلم",recvName:"اسم المستلم",recvAccount:"رقم الحساب / المحفظة",recvPhone:"هاتف المستلم",sender:"بياناتك (اختياري)",senderName:"اسمك",senderPhone:"رقم هاتفك",confirmOrder:"تأكيد طلب الحوالة",needRecvName:"اكتب اسم المستلم",needRecvAccount:"اكتب رقم حساب أو محفظة المستلم",privacyNote:"تُحفظ هذه البيانات بشكل خاص لدى ركائز فقط لتنفيذ حوالتك.",updAvail:"تحديث جديد للتطبيق متوفر",updNow:"تحديث",hello:"السلام عليكم",copied:"تم",justNow:"الآن"},
+en:{appName:"Rakaiz Exchange",start:"Start",rates:"Rates",calc:"Calculator",orders:"My orders",inbox:"Inbox",more:"More",all:"All",favs:"Favorites",
+ search:"Search a country or currency…",updated:"Updated",offline:"Offline — showing last saved rates",unavailable:"Unavailable",was:"was",empty:"No results",
+ service:"Service",mode:"Calculate by",iSend:"I send",theyGet:"They receive",amtSend:"Amount you send",amtRecv:"Amount they receive",
+ fee:"Fee",net:"Net after fee",youPay:"You pay",theyRecv:"They receive",rate:"Rate",noFee:"No fee",requestTransfer:"Request a transfer for this amount",
+ myOrders:"Transfer requests",newOrder:"New transfer request",ordersNote:"After creating a request, WhatsApp opens to complete details with Rakaiz. Track your request here.",
+ noOrders:"No requests yet",st_new:"Awaiting contact",st_processing:"Processing",st_ready:"Ready for pickup",st_done:"Delivered",st_cancelled:"Cancelled",
+ receipt:"Receipt",shareReceipt:"Share receipt",orderCode:"Request no.",created:"Date",status:"Status",note:"Note",
+ waOrder:"Hello, transfer request no.",continueWa:"Continue on WhatsApp",orderCreated:"Your request was created",
+ noMsgs:"No notifications",language:"Language",theme:"Appearance",auto:"Auto",light:"Light",dark:"Dark",notifications:"Notifications",
+ notifPerm:"Notification permission",enable:"Enable",enabled:"On",denied:"Off — enable it in phone settings",notifAll:"Alert for all rates",
+ notifAllNote:"When off: favorites only",priceAlerts:"Target price alerts",noAlerts:"No alerts — tap any rate to add one",
+ contact:"Contact us",whatsapp:"WhatsApp",call:"Call",privacy:"Privacy policy",open:"Open",version:"Version",
+ chart7:"7 days",chart30:"30 days",chartAll:"All",noHist:"Not enough history yet",prev:"Previous",current:"Current",change:"Change",
+ alertSet:"Alert me when the rate is",above:"at or above",below:"at or below",saveAlert:"Save alert",removeAlert:"Remove alert",alertSaved:"Alert saved ✅",
+ alertHit:"Target price reached",share:"Share as image",fav:"Add to favorites",unfav:"Remove from favorites",calcThis:"Calculate",order:"Request transfer",
+ changed:"Rate changed",manyChanged:"Rates updated",ratesOf:"Rates",today:"Today's rates",ad:"Ad",sending:"Sending…",
+ netErr:"Connection failed, try again",tooMany:"Too many requests, try later",unavail:"This service is unavailable now",enterAmt:"Enter an amount",
+ shareTitle:"Rakaiz Exchange rates",transferDetails:"Transfer details",recipient:"Recipient",recvName:"Recipient name",recvAccount:"Account / wallet number",recvPhone:"Recipient phone",sender:"Your details (optional)",senderName:"Your name",senderPhone:"Your phone",confirmOrder:"Confirm transfer request",needRecvName:"Enter the recipient name",needRecvAccount:"Enter the recipient account or wallet number",privacyNote:"These details are stored privately by Rakaiz only to process your transfer.",updAvail:"A new app update is available",updNow:"Update",hello:"Hello",copied:"Done",justNow:"now"},
+fr:{appName:"Rakaiz Exchange",start:"Commencer",rates:"Taux",calc:"Calculatrice",orders:"Demandes",inbox:"Messages",more:"Plus",all:"Tous",favs:"Favoris",
+ search:"Chercher un pays ou une devise…",updated:"Mis à jour",offline:"Hors ligne — derniers taux enregistrés",unavailable:"Indisponible",was:"avant",empty:"Aucun résultat",
+ service:"Service",mode:"Calculer selon",iSend:"J'envoie",theyGet:"Il reçoit",amtSend:"Montant envoyé",amtRecv:"Montant reçu",
+ fee:"Frais",net:"Net après frais",youPay:"Vous payez",theyRecv:"Il reçoit",rate:"Taux",noFee:"Sans frais",requestTransfer:"Demander un transfert",
+ myOrders:"Demandes de transfert",newOrder:"Nouvelle demande",ordersNote:"Après la demande, WhatsApp s'ouvre pour finaliser avec Rakaiz. Suivez votre demande ici.",
+ noOrders:"Aucune demande",st_new:"En attente",st_processing:"En cours",st_ready:"Prêt",st_done:"Livré",st_cancelled:"Annulé",
+ receipt:"Reçu",shareReceipt:"Partager le reçu",orderCode:"N° de demande",created:"Date",status:"Statut",note:"Note",
+ waOrder:"Bonjour, demande de transfert n°",continueWa:"Continuer sur WhatsApp",orderCreated:"Demande créée",
+ noMsgs:"Aucun message",language:"Langue",theme:"Apparence",auto:"Auto",light:"Clair",dark:"Sombre",notifications:"Notifications",
+ notifPerm:"Autorisation",enable:"Activer",enabled:"Activées",denied:"Désactivées — activez-les dans les réglages",notifAll:"Alerte pour tous les taux",
+ notifAllNote:"Sinon : favoris seulement",priceAlerts:"Alertes de prix cible",noAlerts:"Aucune alerte — touchez un taux pour en ajouter",
+ contact:"Contact",whatsapp:"WhatsApp",call:"Appeler",privacy:"Confidentialité",open:"Ouvrir",version:"Version",
+ chart7:"7 jours",chart30:"30 jours",chartAll:"Tout",noHist:"Pas assez d'historique",prev:"Précédent",current:"Actuel",change:"Variation",
+ alertSet:"M'alerter quand le taux est",above:"supérieur ou égal à",below:"inférieur ou égal à",saveAlert:"Enregistrer",removeAlert:"Supprimer l'alerte",alertSaved:"Alerte enregistrée ✅",
+ alertHit:"Prix cible atteint",share:"Partager en image",fav:"Ajouter aux favoris",unfav:"Retirer des favoris",calcThis:"Calculer",order:"Demander un transfert",
+ changed:"Taux modifié",manyChanged:"Taux mis à jour",ratesOf:"Taux",today:"Taux du jour",ad:"Pub",sending:"Envoi…",
+ netErr:"Échec de connexion, réessayez",tooMany:"Trop de demandes, réessayez plus tard",unavail:"Service indisponible",enterAmt:"Saisissez un montant",
+ shareTitle:"Taux Rakaiz Exchange",transferDetails:"Détails du transfert",recipient:"Bénéficiaire",recvName:"Nom du bénéficiaire",recvAccount:"N° de compte / portefeuille",recvPhone:"Téléphone du bénéficiaire",sender:"Vos informations (facultatif)",senderName:"Votre nom",senderPhone:"Votre téléphone",confirmOrder:"Confirmer la demande",needRecvName:"Saisissez le nom du bénéficiaire",needRecvAccount:"Saisissez le n° de compte ou portefeuille",privacyNote:"Ces données sont conservées en privé par Rakaiz uniquement pour votre transfert.",updAvail:"Nouvelle mise à jour disponible",updNow:"Mettre à jour",hello:"Bonjour",copied:"OK",justNow:"maintenant"}
+};
+const DEF_COUNTRIES = {ng:["نيجيريا","Nigeria","Nigeria"],ne:["النيجر","Niger","Niger"],gh:["غانا","Ghana","Ghana"],tg:["توغو","Togo","Togo"],bj:["بنين","Benin","Bénin"],cm:["الكاميرون","Cameroon","Cameroun"],eg:["مصر","Egypt","Égypte"],sd:["السودان","Sudan","Soudan"],td:["تشاد","Chad","Tchad"]};
+const DEF_CURS = {LYD:["دينار","LYD","LYD"],USD:["دولار","USD","USD"],NGN:["نايرا","Naira","Naira"],XOF:["فرنك CFA","CFA","CFA"],XAF:["فرنك CFA","CFA","CFA"],GHS:["سيدي","Cedi","Cedi"],EGP:["جنيه مصري","EGP","EGP"],SDG:["جنيه سوداني","SDG","SDG"]};
+
+/* ======================= أدوات ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mem = {};
+const lsGet = (k,d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return k in mem ? mem[k] : d; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ mem[k] = v; } };
+const icon = (n,cls="i") => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+let lang = lsGet("rk_lang","ar");
+const t = k => (I18N[lang]||I18N.ar)[k] ?? I18N.ar[k] ?? k;
+const LI = () => lang==="en"?1:lang==="fr"?2:0;
+const fmt = (n,d) => { if(n===""||n==null||isNaN(n)) return "—"; const x=Number(n); return x.toLocaleString("en-US",{maximumFractionDigits: d ?? (Math.abs(x)<10?3:2)}); };
+function newer(a,b){ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0; } return false; }
+function ago(ts){ if(!ts) return ""; const s=Math.round((ts-Date.now())/1000), a=Math.abs(s); if(a<45) return t("justNow");
+  const r=new Intl.RelativeTimeFormat(lang,{numeric:"auto"}); if(a<3600) return r.format(Math.round(s/60),"minute"); if(a<86400) return r.format(Math.round(s/3600),"hour"); return r.format(Math.round(s/86400),"day"); }
+const dt = ts => new Date(ts).toLocaleString(lang==="ar"?"ar-LY":lang,{dateStyle:"medium",timeStyle:"short"});
+function toast(m){ const e=$("#toast"); e.textContent=m; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("show"),3500); }
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2))).replace(/[^\w-]/g,"");
+
+/* ======================= الحالة ======================= */
+let SHEET_ID = "";
+let theme = lsGet("rk_theme","auto");
+let favs = lsGet("rk_favs",[]);               // rate ids
+let alerts = lsGet("rk_alerts",{});           // id -> {above, below}
+let notifyAll = lsGet("rk_notifyAll",true);
+let lastSeen = lsGet("rk_seen",{});
+let readMsgAt = lsGet("rk_readMsgAt",0);
+let lastMsgNotified = lsGet("rk_lastMsg",0);
+let myReqs = lsGet("rk_reqs",[]);             // request objects
+const DEVICE = lsGet("rk_device","") || (()=>{ const d="d-"+uid(); lsSet("rk_device",d); return d; })();
+let data = lsGet("rk_cache2",{rates:{},settings:{},countries:[],currencies:[],ads:[],messages:[]});
+let histCache = {}, view="rates", filter="all", query="", sheetRateId=null, sheetRange=30, live=false;
+let adStats = lsGet("rk_adstats",{views:{},clicks:{}}), seenAdsSession = new Set();
+let calc = {id:lsGet("rk_calc_id",null), mode:"send", side:"from", amt:""};
+
+if(NATIVE && NATIVE.getWatch){ try{ const w=JSON.parse(NATIVE.getWatch()||"{}");
+  if(w.seen) lastSeen={...lastSeen,...w.seen}; if(w.alerts) alerts=w.alerts; if(w.lastMsg) lastMsgNotified=Math.max(lastMsgNotified,w.lastMsg); }catch(e){} }
+
+/* ======================= الدول والعملات ======================= */
+function country(code){
+  const c=(data.countries||[]).find(x=>x.code===code);
+  if(c) return {name:[c.ar,c.en,c.fr][LI()]||c.ar||code, flag:c.flag||code, order:Number(c.order)||99, active:!(c.active===false||String(c.active).toUpperCase()==="FALSE")};
+  const d=DEF_COUNTRIES[code]; return {name:d?d[LI()]:code, flag:code, order:d?Object.keys(DEF_COUNTRIES).indexOf(code):99, active:true};
+}
+function curName(code){ if(!code) return ""; const c=(data.currencies||[]).find(x=>x.code===code); if(c) return [c.ar,c.en,c.fr][LI()]||c.ar||code; const d=DEF_CURS[code]; return d?d[LI()]:code; }
+const flagImg = (code,cls="flag") => `<img class="${cls}" src="flags/${esc(String(code||"").toLowerCase().replace(/[^a-z-]/g,""))}.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+function ratesSorted(){ return Object.values(data.rates).sort((a,b)=>(country(a.country).order-country(b.country).order)||(a.country>b.country?1:a.country<b.country?-1:0)||((a.order||0)-(b.order||0))); }
+function pct(r){ if(r.prev==null||r.prev===""||!Number(r.prev)||Number(r.prev)===Number(r.toAmt)) return null; return (r.toAmt-r.prev)/r.prev*100; }
+function pill(r){ const p=pct(r); if(p===null) return ""; const up=p>0;
+  return `<span class="pill ${up?"up":"down"}">${up?"▲":"▼"} <span class="num">${Math.abs(p).toFixed(1)}%</span></span>`; }
+const lbl = r => !r ? "" : ((lang!=="ar" && r["label_"+lang]) || r.label || "");
+const qlbl = q => lbl(data.rates[q.rateId]) || q.label;
+const tx = (o,k) => (lang!=="ar" && o[k+"_"+lang]) || o[k] || "";
+const pairText = r => r.fromAmt ? `${fmt(r.fromAmt)} ${curName(r.fromCur)}` : "";
+
+/* ======================= الشبكة ======================= */
+const pending={}; let reqN=0;
+window.__httpCb=(id,code,text)=>{ const p=pending[id]; if(p){ delete pending[id]; p({code,text}); } };
+function http(method,url,body){
+  if(NATIVE && NATIVE.http) return new Promise(res=>{ const id="h"+(++reqN); pending[id]=res; NATIVE.http(id,method,url,body||""); setTimeout(()=>{ if(pending[id]){ delete pending[id]; res({code:0,text:""}); } },40000); });
+  return fetch(url, method==="POST"?{method,headers:{"Content-Type":"text/plain;charset=utf-8"},body,redirect:"follow"}:{redirect:"follow"})
+    .then(async r=>({code:r.status,text:await r.text()}),()=>({code:0,text:""}));
+}
+async function api(action,payload){ const r=await http("POST",SERVER_URL,JSON.stringify({action,...payload})); try{ return JSON.parse(r.text); }catch(e){ return {ok:false,error:"net"}; } }
+function gviz(sheet,extra=""){
+  return new Promise((res,rej)=>{
+    const cb="gv"+Date.now()+Math.random().toString(36).slice(2), sc=document.createElement("script");
+    const done=()=>{ delete window[cb]; sc.remove(); clearTimeout(to); };
+    const to=setTimeout(()=>{ done(); rej(new Error("timeout")); },15000);
+    window[cb]=d=>{ done(); d&&d.status!=="error"?res(d):rej(new Error("sheet")); };
+    sc.onerror=()=>{ done(); rej(new Error("net")); };
+    sc.src=`${GVIZ_BASE}/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent(sheet)}${extra}&_=${Date.now()}`;
+    document.head.appendChild(sc);
+  });
+}
+const cell=(r,i)=>{ const c=r.c&&r.c[i]; return !c||c.v==null?"":c.v; };
+const nOr=(x,d)=>{ if(x===""||x==null) return d; const n=parseFloat(String(x).replace(/,/g,"")); return isNaN(n)?d:n; };
+const isTrue=v=>v===true||String(v).toUpperCase()==="TRUE";
+function rows(d,cols){ return d.table.rows.map(r=>{ const o={}; cols.forEach((k,i)=>o[k]=cell(r,i)); return o; }); }
+const RATE_COLS=["id","country","label","fromAmt","fromCur","toAmt","toCur","available","updatedAt","prev","order","feePct","feeFixed","label_en","label_fr"];
+
+async function resolveSheet(){
+  if(!SERVER_URL) return false;
+  const cached=lsGet("rk_sheet_id","");
+  const refresh=async()=>{ try{ const r=JSON.parse((await http("GET",SERVER_URL)).text); if(r.ok&&r.sheetId){ lsSet("rk_sheet_id",r.sheetId); return r.sheetId; } }catch(e){} return ""; };
+  if(cached){ SHEET_ID=cached; refresh().then(id=>{ if(id) SHEET_ID=id; }); return true; }
+  for(let i=0;i<30;i++){ const id=await refresh(); if(id){ SHEET_ID=id; return true; } setLive(false); await new Promise(r=>setTimeout(r,5000)); }
+  return false;
+}
+async function pullMain(){
+  if(!SHEET_ID) return;
+  try{
+    const [rt,st]=await Promise.all([gviz("Rates"), gviz("Settings").catch(()=>null)]);
+    const rates={};
+    rows(rt,RATE_COLS).forEach(o=>{
+      if(!o.id||o.toAmt==="") return;
+      rates[o.id]=normRate(o);
+    });
+    if(!Object.keys(rates).length && Object.keys(data.rates).length) throw new Error("empty");
+    const settings={}; if(st) st.table.rows.forEach(r=>{ const k=String(cell(r,0)); if(k) settings[k]=String(cell(r,1)); });
+    data.rates=rates; if(st) data.settings=settings; save(); setLive(true); onData();
+  }catch(e){ setLive(false); }
+}
+async function pullMeta(){
+  if(!SHEET_ID) return;
+  const get=async(sheet,cols)=>{ try{ return rows(await gviz(sheet),cols).filter(o=>o[cols[0]]!==""); }catch(e){ return null; } };
+  const [c,cu,ads,msgs]=await Promise.all([get("Countries",["code","ar","en","fr","flag","order","active"]),get("Currencies",["code","ar","en","fr"]),
+    get("Ads",["id","type","text_ar","text_en","text_fr","image","link","start","end","active","order"]),get("Messages",["id","time","title","body","countries","expires","title_en","body_en","title_fr","body_fr"])]);
+  if(c) data.countries=c; if(cu) data.currencies=cu; if(ads) data.ads=ads; if(msgs) data.messages=msgs.map(m=>({...m,time:nOr(m.time,0),expires:nOr(m.expires,0)}));
+  save(); renderAll(); checkMessages();
+}
+/* طلب واحد يجلب كل شيء (ورقة Public) — مع رجوع تلقائي للطريقة القديمة إن لم تتوفر */
+function normRate(o){
+  o.toAmt=nOr(o.toAmt,0); o.fromAmt=nOr(o.fromAmt,null); o.prev=nOr(o.prev,null); o.updatedAt=nOr(o.updatedAt,0); o.order=nOr(o.order,0);
+  o.feePct=nOr(o.feePct,0); o.feeFixed=nOr(o.feeFixed,0); o.available=!(o.available===false||String(o.available).toUpperCase()==="FALSE");
+  ["label","label_en","label_fr","fromCur","toCur","country"].forEach(k=>o[k]=String(o[k]??"")); return o;
+}
+let snapAt=0;
+async function pullSnapshot(){
+  const d=await gviz("Public");
+  const js=d.table.rows.map(r=>String(cell(r,0))).join("");
+  if(!js) throw new Error("nosnap");
+  const snap=JSON.parse(js);
+  if(snap.t && snap.t<snapAt) return true;
+  snapAt=snap.t||Date.now();
+  const rates={}; (snap.rates||[]).forEach(o=>{ if(o.id&&o.toAmt!=="") rates[o.id]=normRate(o); });
+  if(!Object.keys(rates).length && Object.keys(data.rates).length) throw new Error("empty");
+  data.rates=rates; data.settings=snap.settings||{}; data.countries=snap.countries||data.countries; data.currencies=snap.currencies||data.currencies;
+  data.ads=snap.ads||[]; data.messages=(snap.messages||[]).map(m=>({...m,time:nOr(m.time,0),expires:nOr(m.expires,0)}));
+  save(); setLive(true); onData(); renderInbox(); renderBadge(); checkMessages();
+  return true;
+}
+let busySync=false, failDelay=0, useSnap=true, lastMeta=0;
+async function syncOnce(){
+  if(busySync||!SHEET_ID) return true; busySync=true;
+  try{
+    if(useSnap){ try{ await pullSnapshot(); return true; }catch(e){ if(String(e.message)!=="nosnap"&&String(e.message)!=="sheet") throw e; useSnap=false; } }
+    await pullMain(); if(Date.now()-lastMeta>META_SECONDS*1000){ lastMeta=Date.now(); await pullMeta(); }
+    return live;
+  }catch(e){ setLive(false); return false; }
+  finally{ busySync=false; }
+}
+function loop(){
+  const run=async()=>{
+    if(document.visibilityState!=="visible"){ setTimeout(run,POLL_SECONDS*1000); return; }   // لا تحديث والتطبيق في الخلفية
+    const ok=await syncOnce();
+    failDelay = ok ? 0 : Math.min(failDelay?failDelay*2:15000, 300000);                     // إعادة المحاولة تدريجياً
+    setTimeout(run, failDelay || (POLL_SECONDS*1000 + Math.random()*8000));                  // توزيع الطلبات
+  };
+  run();
+}
+function save(){ lsSet("rk_cache2",data); }
+function setLive(on){ live=on; $("#liveDot").classList.toggle("off",!on); renderHeader(); }
+
+/* ======================= التغيّرات والتنبيهات ======================= */
+function notify(title,body){
+  toast(`${title}\n${body}`);
+  if(NATIVE){ try{ NATIVE.notify(title,body); }catch(e){} return; }
+  try{ if("Notification" in window && Notification.permission==="granted" && document.visibilityState!=="visible")
+    navigator.serviceWorker?.getRegistration().then(reg=> reg ? reg.showNotification(title,{body,icon:"icon-192.png"}) : new Notification(title,{body})); }catch(e){}
+}
+function detectChanges(){
+  const changed=new Set(), msgs=[], first=!Object.keys(lastSeen).length;
+  for(const r of Object.values(data.rates)){
+    const old=lastSeen[r.id];
+    if(old!==undefined && old!==r.toAmt){ changed.add(r.id);
+      if(notifyAll||favs.includes(r.id)) msgs.push(`${country(r.country).name} — ${lbl(r)}: ${fmt(old)} → ${fmt(r.toAmt)}`); }
+    const a=alerts[r.id];
+    if(a && ((a.above!=null && r.toAmt>=a.above) || (a.below!=null && r.toAmt<=a.below))){
+      notify(t("alertHit"), `${country(r.country).name} — ${lbl(r)}: ${fmt(r.toAmt)}`); delete alerts[r.id]; lsSet("rk_alerts",alerts);
+    }
+    lastSeen[r.id]=r.toAmt;
+  }
+  lsSet("rk_seen",lastSeen);
+  if(!first){ if(msgs.length===1) notify(t("changed"),msgs[0]); else if(msgs.length>1) notify(`${t("manyChanged")} (${msgs.length})`,msgs.slice(0,5).join("\n")); }
+  return changed;
+}
+function favCountries(){ return [...new Set(favs.map(id=>data.rates[id]?.country).filter(Boolean))]; }
+function visibleMsgs(){
+  const fc=favCountries(), now=Date.now();
+  return (data.messages||[]).filter(m=>(!m.expires||m.expires>now) && (!m.countries || !fc.length || String(m.countries).split(",").some(c=>fc.includes(c.trim())))).sort((a,b)=>b.time-a.time);
+}
+function checkMessages(){
+  const list=visibleMsgs().filter(m=>m.time>lastMsgNotified);
+  if(lastMsgNotified && list.length) notify(tx(list[0],"title"), tx(list[0],"body"));
+  if(list.length){ lastMsgNotified=Math.max(...list.map(m=>m.time)); lsSet("rk_lastMsg",lastMsgNotified); }
+  if(!lastMsgNotified){ lastMsgNotified=Date.now(); lsSet("rk_lastMsg",lastMsgNotified); }
+  renderBadge(); syncNative();
+}
+function syncNative(){
+  if(!NATIVE||!NATIVE.syncWatch) return;
+  try{ NATIVE.syncWatch(JSON.stringify({sheetId:SHEET_ID,lang,notifyAll,follows:favs,favCountries:favCountries(),alerts,seen:lastSeen,lastMsg:lastMsgNotified})); }catch(e){}
+}
+function onData(){
+  const changed=detectChanges(); syncNative();
+  renderHeader(); renderChips(); renderRates(changed); renderPhones();
+  if(view==="calc") renderCalc(); if(sheetRateId) renderSheet();
+}
+
+/* ======================= العرض: الرأس والأسعار ======================= */
+function renderHeader(){
+  const ts=Math.max(0,...Object.values(data.rates).map(r=>r.updatedAt||0));
+  $("#lastUpd").textContent = live ? (ts?`${t("updated")}: ${ago(ts)}`:"") : t("offline");
+  const a=tx(data.settings||{},"announce"); const b=$("#banner");
+  if(a){ b.innerHTML=icon("megaphone")+`<span>${esc(a)}</span>`; b.classList.remove("hidden"); } else b.classList.add("hidden");
+  const v=String(data.settings?.appVersion||""), u=String(data.settings?.appUrl||""), ub=$("#updBanner");
+  if(v && newer(v,APP_VERSION) && /^https:\/\//.test(u)){ ub.innerHTML=`${icon("download")}<span style="flex:1">${esc(t("updAvail"))} (${esc(v)})</span><a class="btn" style="width:auto;min-height:36px;padding:6px 12px" href="${esc(u)}" target="_blank" rel="noopener">${esc(t("updNow"))}</a>`; ub.classList.remove("hidden"); }
+  else ub.classList.add("hidden");
+}
+function renderChips(){
+  const cs=[...new Set(ratesSorted().map(r=>r.country))];
+  const items=[["all",t("all"),""],["fav",t("favs"),icon("star")],...cs.map(c=>[c,country(c).name,flagImg(country(c).flag,"flag sm")])];
+  $("#chips").innerHTML=items.map(([k,l,ic])=>`<button class="chip ${filter===k?"on":""}" data-f="${esc(k)}">${ic}${esc(l)}</button>`).join("");
+}
+function matches(r){
+  if(!query) return true; const q=query.toLowerCase();
+  const c=(data.countries||[]).find(x=>x.code===r.country)||{};
+  return [r.label,r.label_en,r.label_fr,r.fromCur,r.toCur,curName(r.fromCur),curName(r.toCur),country(r.country).name,c.ar,c.en,c.fr,r.country].some(s=>String(s||"").toLowerCase().includes(q));
+}
+function activeAds(){ const now=Date.now(); return (data.ads||[]).filter(a=>isTrue(a.active)&&(!nOr(a.start,0)||nOr(a.start,0)<=now)&&(!nOr(a.end,0)||nOr(a.end,0)>now)).sort((a,b)=>nOr(a.order,0)-nOr(b.order,0)); }
+function adHTML(a){
+  const txt=[a.text_ar,a.text_en,a.text_fr][LI()]||a.text_ar||a.text_en||"";
+  const inner=`<span class="tag">${esc(t("ad"))}</span>${a.image&&/^https:\/\//.test(a.image)?`<img src="${esc(a.image)}" alt="" loading="lazy">`:""}${txt?`<p>${esc(txt)}</p>`:""}`;
+  const link=/^https:\/\//.test(String(a.link||""))?a.link:"";
+  return link?`<a class="ad" data-ad="${esc(a.id)}" href="${esc(link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="ad" data-ad="${esc(a.id)}">${inner}</div>`;
+}
+function renderRates(changed=new Set()){
+  let list=ratesSorted().filter(r=>country(r.country).active);
+  if(filter==="fav") list=list.filter(r=>favs.includes(r.id)); else if(filter!=="all") list=list.filter(r=>r.country===filter);
+  list=list.filter(matches);
+  if(!list.length){ $("#ratesList").innerHTML=`<div class="empty">${icon(filter==="fav"?"star":"search")}${esc(t("empty"))}</div>`; return; }
+  const groups={}; list.forEach(r=>(groups[r.country]??=[]).push(r));
+  const ads=activeAds(); let html="", n=0;
+  for(const c of Object.keys(groups)){
+    const co=country(c);
+    html+=`<div class="card"><div class="chead">${flagImg(co.flag)}<h3>${esc(co.name)}</h3></div>${groups[c].map(r=>`
+      <div class="row ${r.available?"":"na"} ${changed.has(r.id)?"flash":""}" data-id="${esc(r.id)}">
+        <button class="star ${favs.includes(r.id)?"on":""}" data-star="${esc(r.id)}" aria-label="fav">${icon("star")}</button>
+        <div class="lbl"><b>${esc(lbl(r))}${r.available?"":`<span class="badge">${esc(t("unavailable"))}</span>`}${alerts[r.id]?` <span style="color:var(--goldt)">${icon("bell-ring","i")}</span>`:""}</b>
+          <small>${r.fromAmt?`<bdi>${esc(pairText(r))}</bdi> = `:""}${esc(ago(r.updatedAt))}</small></div>
+        <div class="val"><div class="big num">${fmt(r.toAmt)}</div><div class="unit">${esc(curName(r.toCur))}</div>
+          <div>${pill(r)}${r.prev!=null&&r.prev!==""&&Number(r.prev)!==Number(r.toAmt)?`<span class="was">${esc(t("was"))} <span class="num">${fmt(r.prev)}</span></span>`:""}</div></div>
+      </div>`).join("")}</div>`;
+    n++;
+    if(ads.length && n===2) html+=adHTML(ads[0]);
+  }
+  if(ads.length>1) html+=adHTML(ads[1]); else if(ads.length===1 && n<2) html+=adHTML(ads[0]);
+  $("#ratesList").innerHTML=html;
+  document.querySelectorAll("#ratesList [data-ad]").forEach(el=>{ const id=el.dataset.ad; if(!seenAdsSession.has(id)){ seenAdsSession.add(id); adStats.views[id]=(adStats.views[id]||0)+1; lsSet("rk_adstats",adStats); } });
+}
+
+/* ======================= الرسم البياني والتفاصيل ======================= */
+function chartSVG(hist,days){
+  let h=hist.slice(); if(days) h=h.filter(p=>p.t>=Date.now()-days*86400000);
+  if(h.length<2) return `<div class="empty">${icon("history")}${esc(t("noHist"))}</div>`;
+  const W=340,H=180,P=30, vs=h.map(p=>p.v), ts=h.map(p=>p.t);
+  let mn=Math.min(...vs), mx=Math.max(...vs); if(mn===mx){mn-=1;mx+=1;} const pad=(mx-mn)*.15; mn-=pad; mx+=pad;
+  const t0=Math.min(...ts), t1=Math.max(...ts);
+  const X=x=>P+(x-t0)/((t1-t0)||1)*(W-P*2), Y=y=>H-P-(y-mn)/(mx-mn)*(H-P*2);
+  let d=`M${X(h[0].t)},${Y(h[0].v)}`; for(let i=1;i<h.length;i++) d+=` H${X(h[i].t)} V${Y(h[i].v)}`;
+  const up=h[h.length-1].v>=h[0].v, col=up?"var(--up)":"var(--down)";
+  const fd=x=>new Date(x).toLocaleDateString(lang==="ar"?"ar-LY":lang,{day:"numeric",month:"short"});
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" style="direction:ltr">
+    <line x1="${P}" x2="${W-P}" y1="${Y(mx-pad)}" y2="${Y(mx-pad)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <line x1="${P}" x2="${W-P}" y1="${Y(mn+pad)}" y2="${Y(mn+pad)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <text x="${W-P+3}" y="${Y(mx-pad)+4}" fill="var(--mut)" font-size="10">${fmt(mx-pad)}</text><text x="${W-P+3}" y="${Y(mn+pad)+4}" fill="var(--mut)" font-size="10">${fmt(mn+pad)}</text>
+    <path d="${d} V${H-P} H${X(h[0].t)} Z" fill="${col}" opacity=".12"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${h.map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="3" fill="${col}"/>`).join("")}
+    <text x="${P}" y="${H-8}" fill="var(--mut)" font-size="10">${esc(fd(t0))}</text><text x="${W-P}" y="${H-8}" fill="var(--mut)" font-size="10" text-anchor="end">${esc(fd(t1))}</text></svg>`;
+}
+async function loadHistory(id){
+  const q=encodeURIComponent(`select B,C where A = '${String(id).replace(/'/g,"")}' order by B`);
+  const d=await gviz("History",`&tq=${q}`);
+  return d.table.rows.map(r=>({t:nOr(cell(r,0),0),v:nOr(cell(r,1),0)})).filter(p=>p.t);
+}
+function openSheet(html){ $("#sheetBody").innerHTML=html; $("#sheetBg").style.display="block"; requestAnimationFrame(()=>$("#sheet").classList.add("open")); }
+function closeSheet(){ $("#sheet").classList.remove("open"); setTimeout(()=>$("#sheetBg").style.display="none",250); sheetRateId=null; }
+function openRate(id){ sheetRateId=id; renderSheet(); $("#sheetBg").style.display="block"; requestAnimationFrame(()=>$("#sheet").classList.add("open")); }
+function renderSheet(){
+  const r=data.rates[sheetRateId]; if(!r){ closeSheet(); return; }
+  const hc=histCache[r.id];
+  if(SHEET_ID && (!hc || (hc.at<(r.updatedAt||0) && !hc.loading))){
+    histCache[r.id]={...(hc||{}),loading:true,at:Date.now()};
+    loadHistory(r.id).then(list=>{ histCache[r.id]={list,at:Date.now()}; if(sheetRateId===r.id) renderSheet(); }).catch(()=>{ histCache[r.id]={list:hc?.list||[],at:Date.now()}; });
+  }
+  const hist=histCache[r.id]?.list||[], co=country(r.country), fav=favs.includes(r.id), a=alerts[r.id]||{}, p=pct(r);
+  $("#sheetBody").innerHTML=`
+    <div class="shead">${flagImg(co.flag)}<div class="c"><b style="font-size:17px">${esc(co.name)} — ${esc(lbl(r))}</b><div class="mut">${esc(t("updated"))}: ${esc(ago(r.updatedAt))}</div></div>
+      <button class="star" id="shClose">${icon("x")}</button></div>
+    <div class="hero">${r.fromAmt?`<div class="mut">${esc(pairText(r))} =</div>`:""}<div class="p num">${fmt(r.toAmt)}</div><div class="mut">${esc(curName(r.toCur))}</div>
+      ${r.available?"":`<span class="badge">${esc(t("unavailable"))}</span>`}</div>
+    <div class="sum"><div><span>${esc(t("prev"))}</span><b class="num">${r.prev!=null&&r.prev!==""?fmt(r.prev):"—"}</b></div>
+      <div><span>${esc(t("current"))}</span><b class="num">${fmt(r.toAmt)}</b></div>
+      <div><span>${esc(t("change"))}</span>${pill(r)}</div></div>
+    <div class="seg" id="rangeSeg" style="margin-top:12px">${[[7,"chart7"],[30,"chart30"],[0,"chartAll"]].map(([d,k])=>`<button data-r="${d}" class="${sheetRange===d?"on":""}">${esc(t(k))}</button>`).join("")}</div>
+    ${chartSVG(hist,sheetRange)}
+    <div class="panel" style="margin-top:8px;padding:12px">
+      <b style="display:flex;gap:6px;align-items:center">${icon("bell-ring")}${esc(t("alertSet"))}</b>
+      <div class="btns"><div><label class="f">${esc(t("above"))}</label><input class="in num" id="alAbove" inputmode="decimal" value="${a.above??""}"></div>
+        <div><label class="f">${esc(t("below"))}</label><input class="in num" id="alBelow" inputmode="decimal" value="${a.below??""}"></div></div>
+      <div class="btns"><button class="btn" id="alSave">${esc(t("saveAlert"))}</button><button class="btn ghost" id="alDel" ${alerts[r.id]?"":"disabled"}>${esc(t("removeAlert"))}</button></div>
+    </div>
+    <div class="btns">
+      <button class="btn ghost" id="shFav">${icon("star")}${esc(fav?t("unfav"):t("fav"))}</button>
+      <button class="btn ghost" id="shShare">${icon("share-2")}${esc(t("share"))}</button>
+      ${r.fromAmt?`<button class="btn ghost" id="shCalc">${icon("calculator")}${esc(t("calcThis"))}</button>`:""}
+      ${r.fromAmt&&r.available?`<button class="btn" id="shOrder">${icon("send")}${esc(t("order"))}</button>`:""}
+    </div>`;
+  $("#shClose").onclick=closeSheet;
+  $("#rangeSeg").onclick=e=>{ const b=e.target.closest("button"); if(b){ sheetRange=+b.dataset.r; renderSheet(); } };
+  $("#shFav").onclick=()=>{ toggleFav(r.id); renderSheet(); };
+  $("#shShare").onclick=()=>shareRates([r.country]);
+  const sc=$("#shCalc"); if(sc) sc.onclick=()=>{ closeSheet(); calc.id=r.id; go("calc"); };
+  const so=$("#shOrder"); if(so) so.onclick=()=>{ closeSheet(); calc.id=r.id; go("calc"); setTimeout(()=>$("#cAmt").focus(),300); };
+  $("#alSave").onclick=()=>{ const ab=nOr($("#alAbove").value,null), be=nOr($("#alBelow").value,null);
+    if(ab==null&&be==null){ delete alerts[r.id]; } else alerts[r.id]={above:ab,below:be,at:Date.now()};
+    lsSet("rk_alerts",alerts); syncNative(); toast(t("alertSaved")); renderSheet(); renderRates(); renderAlerts(); askNotif(true); };
+  $("#alDel").onclick=()=>{ delete alerts[r.id]; lsSet("rk_alerts",alerts); syncNative(); renderSheet(); renderRates(); renderAlerts(); };
+}
+function toggleFav(id){ favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id]; lsSet("rk_favs",favs); syncNative(); renderRates(); renderChips(); }
+
+/* ======================= الحاسبة ======================= */
+function calcRates(){ return ratesSorted().filter(r=>r.fromAmt&&r.toAmt&&r.fromCur&&r.toCur&&country(r.country).active); }
+function compute(){
+  const r=data.rates[calc.id]; if(!r) return null;
+  const k=r.toAmt/r.fromAmt;                    // toCur per 1 fromCur
+  const sendCur = calc.side==="from"?r.fromCur:r.toCur, recvCur = calc.side==="from"?r.toCur:r.fromCur;
+  const conv = x => calc.side==="from" ? x*k : x/k, inv = y => calc.side==="from" ? y/k : y*k;
+  const pctF=(Number(r.feePct)||0)/100, fixed=Number(r.feeFixed)||0;
+  const v=nOr(calc.amt,null); if(v==null||v<=0) return {r,sendCur,recvCur,empty:true};
+  let send,fee,net,recv;
+  if(calc.mode==="send"){ send=v; fee=send*pctF+fixed; net=Math.max(send-fee,0); recv=conv(net); }
+  else { recv=v; net=inv(recv); send=(net+fixed)/(1-pctF||1); fee=send-net; }
+  return {r,sendCur,recvCur,send,fee,net,recv};
+}
+function renderCalc(){
+  const list=calcRates(); const sel=$("#cSel");
+  if(!calc.id||!list.find(r=>r.id===calc.id)) calc.id=list[0]?.id||null;
+  sel.innerHTML=list.map(r=>`<option value="${esc(r.id)}" ${r.id===calc.id?"selected":""}>${esc(country(r.country).name)} — ${esc(lbl(r))}${r.available?"":" ("+esc(t("unavailable"))+")"}</option>`).join("");
+  const r=data.rates[calc.id]; if(!r){ $("#cSum").innerHTML=""; return; }
+  if(calc.sideFor!==r.id){ calc.side = r.toCur==="LYD" && r.fromCur!=="LYD" ? "to" : "from"; calc.sideFor=r.id; }
+  document.querySelectorAll("#cMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===calc.mode));
+  $("#cCur").innerHTML=[["from",r.fromCur],["to",r.toCur]].map(([s,c])=>`<button data-s="${s}" class="${calc.side===s?"on":""}">${esc(curName(c))}</button>`).join("");
+  $("#cAmtLbl").textContent=calc.mode==="send"?t("amtSend"):t("amtRecv");
+  updateCalcSummary();
+}
+function updateCalcSummary(){
+  const c=compute(); if(!c){ return; }
+  const {r}=c, hasFee=(Number(r.feePct)||0)>0||(Number(r.feeFixed)||0)>0;
+  const feeTxt = hasFee ? `${r.feePct?r.feePct+"%":""}${r.feePct&&r.feeFixed?" + ":""}${r.feeFixed?fmt(r.feeFixed)+" "+curName(c.sendCur):""}` : t("noFee");
+  $("#cSum").innerHTML = c.empty ? `<div><span>${esc(t("rate"))}</span><b>${esc(pairText(r))} = <span class="num">${fmt(r.toAmt)}</span> ${esc(curName(r.toCur))}</b></div><div><span>${esc(t("fee"))}</span><span>${esc(feeTxt)}</span></div>` :
+   `<div><span>${esc(t("youPay"))}</span><b class="num">${fmt(c.send,2)} ${esc(curName(c.sendCur))}</b></div>
+    <div><span>${esc(t("fee"))} <small class="mut">(${esc(feeTxt)})</small></span><span class="num">${fmt(c.fee,2)}</span></div>
+    <div><span>${esc(t("net"))}</span><span class="num">${fmt(c.net,2)}</span></div>
+    <div class="tot"><span>${esc(t("theyRecv"))}</span><span class="num">${fmt(c.recv,2)} ${esc(curName(c.recvCur))}</span></div>`;
+  $("#cNote").textContent = r.available ? `${t("rate")}: ${pairText(r)} = ${fmt(r.toAmt)} ${curName(r.toCur)}` : t("unavail");
+  $("#cOrder").disabled = !r.available;
+}
+
+/* ======================= الحوالات ======================= */
+const ST_KEYS=["new","processing","ready","done","cancelled"];
+function createOrder(){
+  const c=compute(); if(!c||c.empty){ toast(t("enterAmt")); $("#cAmt").focus(); return; }
+  if(!c.r.available){ toast(t("unavail")); return; }
+  const me=lsGet("rk_sender",{});
+  openSheet(`<div class="shead">${icon("send")}<div class="c"><b style="font-size:17px">${esc(t("transferDetails"))}</b><div class="mut">${esc(country(c.r.country).name)} — ${esc(lbl(c.r))}</div></div><button class="star" id="fClose">${icon("x")}</button></div>
+    <div class="sum" style="margin-top:12px"><div><span>${esc(t("youPay"))}</span><b class="num">${fmt(c.send,2)} ${esc(curName(c.sendCur))}</b></div>
+      <div class="tot"><span>${esc(t("theyRecv"))}</span><span class="num">${fmt(c.recv,2)} ${esc(curName(c.recvCur))}</span></div></div>
+    <h3 style="margin:16px 0 0;font-size:15px">${esc(t("recipient"))}</h3>
+    <label class="f">${esc(t("recvName"))} *</label><input class="in" id="fRn" autocomplete="off" maxlength="60">
+    <label class="f">${esc(t("recvAccount"))} *</label><input class="in num" id="fRa" autocomplete="off" maxlength="40">
+    <label class="f">${esc(t("recvPhone"))}</label><input class="in num" id="fRp" inputmode="tel" maxlength="25">
+    <h3 style="margin:16px 0 0;font-size:15px">${esc(t("sender"))}</h3>
+    <div class="btns" style="margin-top:0"><div><label class="f">${esc(t("senderName"))}</label><input class="in" id="fSn" value="${esc(me.n||"")}" maxlength="60"></div>
+      <div><label class="f">${esc(t("senderPhone"))}</label><input class="in num" id="fSp" inputmode="tel" value="${esc(me.p||"")}" maxlength="25"></div></div>
+    <label class="f">${esc(t("note"))}</label><input class="in" id="fNo" maxlength="200">
+    <p class="mut">${esc(t("privacyNote"))}</p>
+    <button class="btn" id="fSend" style="margin-top:6px">${icon("send")}${esc(t("confirmOrder"))}</button>`);
+  $("#fClose").onclick=closeSheet;
+  $("#fSend").onclick=async()=>{
+    const v=k=>$(k).value.trim();
+    if(v("#fRn").length<2){ toast(t("needRecvName")); $("#fRn").focus(); return; }
+    if(v("#fRa").length<3){ toast(t("needRecvAccount")); $("#fRa").focus(); return; }
+    lsSet("rk_sender",{n:v("#fSn"),p:v("#fSp")});
+    const b=$("#fSend"); b.disabled=true; b.textContent=t("sending");
+    const res=await api("createRequest",{device:DEVICE,rateId:c.r.id,sendAmt:+c.send.toFixed(2),sendCur:c.sendCur,fee:+c.fee.toFixed(2),recvAmt:+c.recv.toFixed(2),recvCur:c.recvCur,
+      recvName:v("#fRn"),recvAccount:v("#fRa"),recvPhone:v("#fRp"),senderName:v("#fSn"),senderPhone:v("#fSp"),custNote:v("#fNo")});
+    b.disabled=false; b.innerHTML=icon("send")+esc(t("confirmOrder"));
+    if(!res.ok){ toast(res.error==="too_many"?t("tooMany"):res.error==="unavailable"?t("unavail"):res.error==="recipient"?t("needRecvAccount"):t("netErr")); return; }
+    closeSheet(); finishOrder(res);
+  };
+}
+function finishOrder(res){
+  myReqs=[res.request,...myReqs.filter(x=>x.code!==res.request.code)].slice(0,100); lsSet("rk_reqs",myReqs);
+  go("orders"); openOrder(res.request.code, true);
+}
+function waText(q){ return `${t("waOrder")} ${q.code}\n${country(q.country).name} — ${qlbl(q)}\n${t("youPay")}: ${fmt(q.sendAmt,2)} ${curName(q.sendCur)}\n${t("theyRecv")}: ${fmt(q.recvAmt,2)} ${curName(q.recvCur)}`
+  + (q.recvName?`\n${t("recvName")}: ${q.recvName}`:"") + (q.recvAccount?`\n${t("recvAccount")}: ${q.recvAccount}`:"") + (q.recvPhone?`\n${t("recvPhone")}: ${q.recvPhone}`:"")
+  + (q.senderName?`\n${t("senderName")}: ${q.senderName}`:"") + (q.custNote?`\n${t("note")}: ${q.custNote}`:""); }
+function phones(){ const s=data.settings||{}; const p=Object.keys(s).filter(k=>/^phone/.test(k)).sort().map(k=>s[k]).filter(Boolean); return p.length?p:DEFAULT_PHONES; }
+const waUrl=(text,num)=>`https://wa.me/${String(num||phones()[0]).replace(/[^\d]/g,"")}?text=${encodeURIComponent(text)}`;
+function renderOrders(){
+  $("#ordList").innerHTML = myReqs.length ? myReqs.map(q=>`<div class="req" data-code="${esc(q.code)}">
+    ${flagImg(country(q.country).flag)}<div class="c"><b class="num">${esc(q.code)}</b><div class="mut">${esc(country(q.country).name)} — ${esc(qlbl(q))} · ${esc(ago(q.created))}</div>
+    <div class="mut num">${fmt(q.sendAmt,2)} ${esc(curName(q.sendCur))} → ${fmt(q.recvAmt,2)} ${esc(curName(q.recvCur))}</div></div>
+    <span class="st ${esc(q.status)}">${esc(t("st_"+q.status))}</span></div>`).join("") : `<div class="empty">${icon("receipt")}${esc(t("noOrders"))}</div>`;
+}
+async function refreshOrders(){
+  if(!myReqs.length||!SERVER_URL) return;
+  const res=await api("requestStatus",{device:DEVICE,codes:myReqs.map(q=>q.code)});
+  if(!res.ok) return;
+  let changed=false;
+  res.requests.forEach(n=>{ const i=myReqs.findIndex(q=>q.code===n.code); if(i>=0){ if(myReqs[i].status!==n.status){ changed=true; notify(`${t("orderCode")} ${n.code}`, t("st_"+n.status)); } myReqs[i]=n; } });
+  lsSet("rk_reqs",myReqs); renderOrders();
+}
+function openOrder(code, fresh){
+  const q=myReqs.find(x=>x.code===code); if(!q) return;
+  const co=country(q.country);
+  openSheet(`<div class="shead">${icon("receipt")}<div class="c"><b style="font-size:17px">${esc(fresh?t("orderCreated"):t("receipt"))}</b><div class="mut num">${esc(q.code)}</div></div><button class="star" id="oClose">${icon("x")}</button></div>
+    <div class="sum" style="margin-top:12px">
+      <div><span>${esc(t("orderCode"))}</span><b class="num">${esc(q.code)}</b></div>
+      <div><span>${esc(t("status"))}</span><span class="st ${esc(q.status)}">${esc(t("st_"+q.status))}</span></div>
+      <div><span>${esc(t("service"))}</span><span>${flagImg(co.flag,"flag sm")} ${esc(co.name)} — ${esc(qlbl(q))}</span></div>
+      <div><span>${esc(t("youPay"))}</span><b class="num">${fmt(q.sendAmt,2)} ${esc(curName(q.sendCur))}</b></div>
+      <div><span>${esc(t("fee"))}</span><span class="num">${fmt(q.fee,2)}</span></div>
+      <div class="tot"><span>${esc(t("theyRecv"))}</span><span class="num">${fmt(q.recvAmt,2)} ${esc(curName(q.recvCur))}</span></div>
+      ${q.recvName?`<div><span>${esc(t("recvName"))}</span><b>${esc(q.recvName)}</b></div>`:""}
+      ${q.recvAccount?`<div><span>${esc(t("recvAccount"))}</span><b class="num">${esc(q.recvAccount)}</b></div>`:""}
+      ${q.recvPhone?`<div><span>${esc(t("recvPhone"))}</span><span class="num">${esc(q.recvPhone)}</span></div>`:""}
+      ${q.senderName?`<div><span>${esc(t("senderName"))}</span><span>${esc(q.senderName)}</span></div>`:""}
+      <div><span>${esc(t("created"))}</span><span>${esc(dt(q.created))}</span></div>
+      ${q.note?`<div><span>${esc(t("note"))}</span><span>${esc(q.note)}</span></div>`:""}
+    </div>
+    <div class="stack" style="margin-top:12px">
+      <a class="btn wa" href="${esc(waUrl(waText(q)))}" target="_blank" rel="noopener">${icon("message-circle")}${esc(t("continueWa"))}</a>
+      <button class="btn ghost" id="oShare">${icon("share-2")}${esc(t("shareReceipt"))}</button>
+    </div>`);
+  $("#oClose").onclick=closeSheet;
+  $("#oShare").onclick=()=>shareReceipt(q);
+  if(fresh){ setTimeout(()=>{ const a=document.querySelector("#sheetBody .btn.wa"); if(a) a.click(); },600); }
+}
+
+/* ======================= الصور والمشاركة ======================= */
+function loadImg(src){ return new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; }); }
+async function canvasCard(title, lines, footer){
+  const W=1080, rowH=96, H=Math.max(1080, 420+lines.length*rowH+180), cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const x=cv.getContext("2d"); const rtl=lang==="ar"; x.direction=rtl?"rtl":"ltr";
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#0b1f4d"); g.addColorStop(1,"#06122b"); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.strokeStyle="#d4a537"; x.lineWidth=6; x.strokeRect(24,24,W-48,H-48);
+  const logo=await loadImg("logo.jpg"); if(logo){ x.save(); x.beginPath(); x.arc(W/2,170,110,0,Math.PI*2); x.clip(); x.drawImage(logo,W/2-110,60,220,220); x.restore(); }
+  x.textAlign="center"; x.fillStyle="#f5c542"; x.font="800 54px system-ui,Tahoma,sans-serif"; x.fillText(title,W/2,345);
+  x.fillStyle="#b9c7ea"; x.font="32px system-ui,Tahoma,sans-serif"; x.fillText(dt(Date.now()),W/2,395);
+  let y=450; const L=80, R=W-80;
+  for(const ln of lines){
+    x.fillStyle="#ffffff10"; x.fillRect(L-20,y-8,R-L+40,rowH-14);
+    if(ln.flag){ const f=await loadImg("flags/"+ln.flag+".svg"); if(f) x.drawImage(f, rtl?R-64:L, y+14, 64, 48); }
+    x.textAlign=rtl?"right":"left"; x.fillStyle="#ffffff"; x.font="600 36px system-ui,Tahoma,sans-serif";
+    x.fillText(ln.label, rtl?R-(ln.flag?84:0):L+(ln.flag?84:0), y+52);
+    x.textAlign=rtl?"left":"right"; x.fillStyle="#f5c542"; x.font="800 44px system-ui,Tahoma,sans-serif";
+    x.fillText(ln.value, rtl?L:R, y+54); y+=rowH;
+  }
+  x.textAlign="center"; x.fillStyle="#b9c7ea"; x.font="30px system-ui,Tahoma,sans-serif"; x.fillText(footer,W/2,H-70);
+  return cv.toDataURL("image/png");
+}
+async function shareDataUrl(url, text){
+  if(NATIVE && NATIVE.shareImage){ NATIVE.shareImage(url.split(",")[1], text); return; }
+  try{ const blob=await (await fetch(url)).blob(); const f=new File([blob],"rakaiz.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f],text}); return; } }catch(e){}
+  const a=document.createElement("a"); a.href=url; a.download="rakaiz.png"; document.body.appendChild(a); a.click(); a.remove();
+}
+async function shareRates(countries){
+  const list=ratesSorted().filter(r=>r.available && country(r.country).active && (!countries || countries.includes(r.country)) && (countries || filter!=="fav" || favs.includes(r.id))).slice(0,16);
+  const lines=list.map(r=>({flag:country(r.country).flag, label:`${country(r.country).name} — ${lbl(r)}`, value:`${fmt(r.toAmt)} ${curName(r.toCur)}`}));
+  toast("…");
+  const url=await canvasCard(countries&&countries.length===1?`${t("ratesOf")} ${country(countries[0]).name}`:t("today"), lines, `${t("appName")} · ${phones().map(p=>"\u2066"+p+"\u2069").join(" · ")}`);
+  shareDataUrl(url, `${t("shareTitle")}\n`+lines.map(l=>`${l.label}: ${l.value}`).join("\n"));
+}
+async function shareReceipt(q){
+  const co=country(q.country);
+  const url=await canvasCard(`${t("receipt")} ${q.code}`, [
+    {label:t("status"), value:t("st_"+q.status)}, {flag:co.flag, label:co.name, value:qlbl(q)},
+    {label:t("youPay"), value:`${fmt(q.sendAmt,2)} ${curName(q.sendCur)}`}, {label:t("fee"), value:fmt(q.fee,2)},
+    {label:t("theyRecv"), value:`${fmt(q.recvAmt,2)} ${curName(q.recvCur)}`},
+    ...(q.recvName?[{label:t("recvName"), value:q.recvName}]:[]), ...(q.recvAccount?[{label:t("recvAccount"), value:"\u2066"+q.recvAccount+"\u2069"}]:[]),
+    {label:t("created"), value:dt(q.created)}], `${t("appName")} · \u2066${phones()[0]}\u2069`);
+  shareDataUrl(url, `${t("receipt")} ${q.code}`);
+}
+
+/* ======================= الإشعارات الداخلية والإعدادات ======================= */
+function renderInbox(){
+  const list=visibleMsgs();
+  $("#msgList").innerHTML = list.length ? list.map(m=>`<div class="msg ${m.time>readMsgAt?"unread":""}"><b>${esc(tx(m,"title"))}</b><div style="white-space:pre-wrap">${esc(tx(m,"body"))}</div><div class="mut">${esc(dt(m.time))}</div></div>`).join("")
+    : `<div class="empty">${icon("bell")}${esc(t("noMsgs"))}</div>`;
+}
+function renderBadge(){ const n=visibleMsgs().filter(m=>m.time>readMsgAt).length; const b=$("#inboxBadge"); b.textContent=n; b.classList.toggle("hidden",!n); }
+function renderAlerts(){
+  const ids=Object.keys(alerts).filter(id=>data.rates[id]);
+  $("#alertsTxt").textContent = ids.length ? "" : t("noAlerts");
+  $("#alertsList").innerHTML = ids.map(id=>{ const r=data.rates[id], a=alerts[id];
+    return `<div class="set" data-al="${esc(id)}">${flagImg(country(r.country).flag,"flag sm")}<div class="c"><b>${esc(country(r.country).name)} — ${esc(lbl(r))}</b>
+      <div class="mut num">${a.above!=null?"≥ "+fmt(a.above):""}${a.above!=null&&a.below!=null?" · ":""}${a.below!=null?"≤ "+fmt(a.below):""} (${fmt(r.toAmt)})</div></div><button class="star" data-aldel="${esc(id)}">${icon("trash-2")}</button></div>`; }).join("");
+}
+function renderPhones(){
+  $("#phones").innerHTML=phones().map(p=>`<div class="set"><div class="c"><b class="num">${esc(p)}</b></div>
+    <a class="btn wa" style="width:auto;min-height:40px;padding:8px 12px" href="${esc(waUrl(t("hello"),p))}" target="_blank" rel="noopener">${icon("message-circle")}</a>
+    <a class="btn ghost" style="width:auto;min-height:40px;padding:8px 12px" href="tel:${esc(p.replace(/[^\d+]/g,""))}">${icon("phone")}</a></div>`).join("");
+}
+function permOn(){ return NATIVE ? !!NATIVE.notificationsAllowed() : ("Notification" in window && Notification.permission==="granted"); }
+function renderPerm(){ const on=permOn(); $("#permTxt").textContent=on?t("enabled"):t("denied"); $("#permBtn").classList.toggle("hidden",on); }
+window.onNativeNotif=ok=>{ renderPerm(); };
+async function askNotif(silent){
+  if(permOn()) return;
+  if(NATIVE){ NATIVE.requestNotifications(); return; }
+  if("Notification" in window){ await Notification.requestPermission(); renderPerm(); }
+}
+function applyTheme(){
+  const dark = theme==="dark" || (theme==="auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark?"dark":"light";
+  $("#themeBtn").innerHTML=icon(dark?"sun":"moon");
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.th===theme));
+}
+function applyI18n(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr"; document.title=t("appName");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("#q").placeholder=t("search");
+  document.querySelectorAll("#langSeg button,#onbLangs button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("#verTxt").textContent=`${t("version")} ${APP_VERSION}`;
+}
+function renderAll(){ applyI18n(); applyTheme(); renderHeader(); renderChips(); renderRates(); renderOrders(); renderInbox(); renderBadge(); renderAlerts(); renderPhones(); renderPerm(); if(view==="calc") renderCalc(); if(sheetRateId) renderSheet(); }
+
+/* ======================= التنقل والأحداث ======================= */
+function go(v){
+  view=v; ["rates","calc","orders","inbox","more"].forEach(x=>$("#v-"+x).classList.toggle("hidden",x!==v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="calc") renderCalc();
+  if(v==="orders"){ renderOrders(); refreshOrders(); }
+  if(v==="inbox"){ renderInbox(); readMsgAt=Date.now(); lsSet("rk_readMsgAt",readMsgAt); setTimeout(renderBadge,800); }
+  if(v==="more"){ renderPerm(); renderAlerts(); }
+  scrollTo(0,0);
+}
+function bind(){
+  $("#nav").onclick=e=>{ const b=e.target.closest("button"); if(b) go(b.dataset.v); };
+  $("#chips").onclick=e=>{ const b=e.target.closest(".chip"); if(b){ filter=b.dataset.f; renderChips(); renderRates(); } };
+  $("#q").oninput=e=>{ query=e.target.value.trim(); $("#qClear").classList.toggle("hidden",!query); renderRates(); };
+  $("#qClear").onclick=()=>{ $("#q").value=""; query=""; $("#qClear").classList.add("hidden"); renderRates(); };
+  $("#ratesList").onclick=e=>{
+    const s=e.target.closest("[data-star]"); if(s){ e.stopPropagation(); toggleFav(s.dataset.star); return; }
+    const ad=e.target.closest("[data-ad]"); if(ad){ const id=ad.dataset.ad; adStats.clicks[id]=(adStats.clicks[id]||0)+1; lsSet("rk_adstats",adStats); return; }
+    const row=e.target.closest(".row"); if(row) openRate(row.dataset.id);
+  };
+  $("#sheetBg").onclick=closeSheet;
+  $("#cSel").onchange=e=>{ calc.id=e.target.value; lsSet("rk_calc_id",calc.id); renderCalc(); };
+  $("#cMode").onclick=e=>{ const b=e.target.closest("button"); if(b){ calc.mode=b.dataset.m; renderCalc(); } };
+  $("#cCur").onclick=e=>{ const b=e.target.closest("button"); if(b){ calc.side=b.dataset.s; calc.sideFor=calc.id; renderCalc(); } };
+  $("#cAmt").oninput=e=>{ calc.amt=e.target.value.replace(/,/g,""); updateCalcSummary(); };
+  $("#cOrder").onclick=createOrder;
+  $("#ordRefresh").onclick=refreshOrders;
+  $("#newOrder").onclick=()=>go("calc");
+  $("#ordList").onclick=e=>{ const r=e.target.closest(".req"); if(r) openOrder(r.dataset.code); };
+  $("#shareAllBtn").onclick=()=>shareRates(filter!=="all"&&filter!=="fav"?[filter]:null);
+  $("#themeBtn").onclick=()=>{ const dark=document.documentElement.dataset.theme==="dark"; theme=dark?"light":"dark"; lsSet("rk_theme",theme); applyTheme(); };
+  $("#themeSeg").onclick=e=>{ const b=e.target.closest("button"); if(b){ theme=b.dataset.th; lsSet("rk_theme",theme); applyTheme(); } };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",applyTheme);
+  const setLang=l=>{ lang=l; lsSet("rk_lang",lang); renderAll(); syncNative(); };
+  $("#langSeg").onclick=e=>{ const b=e.target.closest("button"); if(b) setLang(b.dataset.l); };
+  $("#onbLangs").onclick=e=>{ const b=e.target.closest("button"); if(b) setLang(b.dataset.l); };
+  $("#onbStart").onclick=()=>{ lsSet("rk_onboarded",1); $("#onb").classList.add("hidden"); askNotif(); };
+  $("#permBtn").onclick=()=>askNotif();
+  $("#notifAll").checked=notifyAll;
+  $("#notifAll").onchange=e=>{ notifyAll=e.target.checked; lsSet("rk_notifyAll",notifyAll); syncNative(); };
+  $("#alertsList").onclick=e=>{ const d=e.target.closest("[data-aldel]"); if(d){ delete alerts[d.dataset.aldel]; lsSet("rk_alerts",alerts); syncNative(); renderAlerts(); renderRates(); return; }
+    const s=e.target.closest("[data-al]"); if(s) openRate(s.dataset.al); };
+  let metaAt=0;
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ syncOnce(); renderPerm(); if(view==="orders") refreshOrders(); } });
+  window.handleBack=()=>{ if($("#sheet").classList.contains("open")){ closeSheet(); return true; } if(!$("#onb").classList.contains("hidden")) return false; if(view!=="rates"){ go("rates"); return true; } return false; };
+  setInterval(()=>{ renderHeader(); },60000);
+}
+async function ping(){
+  const last=lsGet("rk_ping",0); if(Date.now()-last<6*3600000 || !SERVER_URL) return;
+  const opens=lsGet("rk_opens",0);
+  const r=await api("ping",{device:DEVICE,lang,ver:APP_VERSION,platform:NATIVE?"android":"web",opens,adViews:adStats.views,adClicks:adStats.clicks});
+  if(r.ok){ lsSet("rk_ping",Date.now()); lsSet("rk_opens",0); adStats={views:{},clicks:{}}; lsSet("rk_adstats",adStats); }
+}
+
+/* ======================= التشغيل ======================= */
+function start(){
+  if(!lsGet("rk_onboarded",0)) $("#onb").classList.remove("hidden");
+  lsSet("rk_opens",lsGet("rk_opens",0)+1);
+  bind(); renderAll(); setLive(false);
+  if(Object.keys(data.rates).length){ detectChanges(); renderRates(); }
+  resolveSheet().then(ok=>{
+    if(!ok){ setLive(false); return; }
+    loop(); refreshOrders(); setTimeout(ping, 3000+Math.random()*5000);
+    setInterval(()=>{ if(document.visibilityState==="visible" && myReqs.some(q=>!["done","cancelled"].includes(q.status))) refreshOrders(); }, 60000);
+  });
+  try{ if(!NATIVE && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
+}
+start();
+}
+</script>
+</body>
+</html>

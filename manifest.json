@@ -1,0 +1,17 @@
+{
+  "name": "ركائز للصرافة - Rakaiz Exchange",
+  "short_name": "ركائز",
+  "description": "أسعار الصرف لحظياً: نيجيريا، النيجر، غانا، توغو، بنين، الكاميرون، مصر، السودان، تشاد",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07142f",
+  "theme_color": "#0b1f4d",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

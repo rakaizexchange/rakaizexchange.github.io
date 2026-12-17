@@ -1,0 +1,3 @@
+Flags: flag-icons (MIT) © Panayiotis Lipiridis
+Icons: Lucide (ISC) © Lucide Icons and Contributors
+QR: qrcode-generator (MIT) © Kazuhiko Arase
