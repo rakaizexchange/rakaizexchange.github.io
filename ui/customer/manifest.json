@@ -3,13 +3,13 @@
  "ui": {
   "v": 3,
   "zip": "ui-3.zip",
-  "sha256": "84d1fa966100b639f0252ead1cbe4f9c770888d42178e797c2a8e53af974fc9f",
+  "sha256": "5b0b19d02f196099c56fb04cea4baa3adfc7a57cfead6a4251c42dbc9fc5e0d5",
   "minShell": 8
  },
  "apk": {
-  "code": 8,
-  "name": "2.3",
+  "code": 10,
+  "name": "2.4",
   "url": "https://rakaizexchange.github.io/rakaiz.apk",
-  "sha256": "7d3edf3b40ce73c54ab69123669077ff63189af7c22567d44b191833965f00c5"
+  "sha256": "cc423d8de8000be16efb8c07a7d169f1c47ca0dae637f168c702fb4c553693fe"
  }
 }
