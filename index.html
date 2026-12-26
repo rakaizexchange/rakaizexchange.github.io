@@ -389,7 +389,7 @@ function gviz(sheet,extra=""){
   return new Promise((res,rej)=>{
     const cb="gv"+Date.now()+Math.random().toString(36).slice(2), sc=document.createElement("script");
     const done=()=>{ delete window[cb]; sc.remove(); clearTimeout(to); };
-    const to=setTimeout(()=>{ done(); rej(new Error("timeout")); },15000);
+    const to=setTimeout(()=>{ done(); rej(new Error("timeout")); },25000);   // مهلة أطول للإنترنت الضعيف
     window[cb]=d=>{ done(); d&&d.status!=="error"?res(d):rej(new Error("sheet")); };
     sc.onerror=()=>{ done(); rej(new Error("net")); };
     sc.src=`${GVIZ_BASE}/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent(sheet)}${extra}&_=${Date.now()}`;
@@ -938,6 +938,7 @@ function bind(){
   $("#alertsList").onclick=e=>{ const d=e.target.closest("[data-aldel]"); if(d){ delete alerts[d.dataset.aldel]; lsSet("rk_alerts",alerts); syncNative(); renderAlerts(); renderRates(); return; }
     const s=e.target.closest("[data-al]"); if(s) openRate(s.dataset.al); };
   let metaAt=0;
+  window.addEventListener("online",()=>{ failDelay=0; syncOnce(); if(view==="orders") refreshOrders(); });   // رجع الإنترنت: حدّث فوراً
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ syncOnce(); renderPerm(); if(view==="orders") refreshOrders(); } });
   window.handleBack=()=>{ if($("#sheet").classList.contains("open")){ closeSheet(); return true; } if(!$("#onb").classList.contains("hidden")) return false; if(view!=="rates"){ go("rates"); return true; } return false; };
   setInterval(()=>{ renderHeader(); },60000);
