@@ -1,0 +1,15 @@
+{
+ "flavor": "admin",
+ "ui": {
+  "v": 1,
+  "zip": "ui-1.zip",
+  "sha256": "7e751e1f3c9fe323517177d5f68ee1ed5f017c30f7c225c6ffd0caf524cb5178",
+  "minShell": 9
+ },
+ "apk": {
+  "code": 9,
+  "name": "2.3",
+  "url": "https://rakaizexchange.github.io/ui/admin/rakaiz-admin.apk",
+  "sha256": "11aea9f50f8c1bccc5ca39cc7f0f812a6c3169205a636e8de4f5aff34b8c10d9"
+ }
+}
