@@ -1,9 +1,9 @@
 {
  "flavor": "customer",
  "ui": {
-  "v": 2,
-  "zip": "ui-2.zip",
-  "sha256": "47b216e2ce20bd44e9874831aac7995365606747bd012db53d1fee9411f3e587",
+  "v": 3,
+  "zip": "ui-3.zip",
+  "sha256": "84d1fa966100b639f0252ead1cbe4f9c770888d42178e797c2a8e53af974fc9f",
   "minShell": 8
  },
  "apk": {

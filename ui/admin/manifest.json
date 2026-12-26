@@ -1,9 +1,9 @@
 {
  "flavor": "admin",
  "ui": {
-  "v": 2,
-  "zip": "ui-2.zip",
-  "sha256": "88a41a40d8d1fe01c60fa0693c6acfd9183c27c5562444096f684f08d72ac4f8",
+  "v": 3,
+  "zip": "ui-3.zip",
+  "sha256": "211b5dce5ed8964dda51a0e04f020250ec8f969e130e62f5a73d595f42b029a8",
   "minShell": 9
  },
  "apk": {
